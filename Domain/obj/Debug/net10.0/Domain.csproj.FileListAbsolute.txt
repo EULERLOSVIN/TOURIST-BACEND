@@ -1,0 +1,11 @@
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\bin\Debug\net10.0\Domain.deps.json
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\bin\Debug\net10.0\Domain.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\bin\Debug\net10.0\Domain.pdb
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\Domain.AssemblyInfoInputs.cache
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\Domain.AssemblyInfo.cs
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\Domain.csproj.CoreCompileInputs.cache
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\Domain.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\refint\Domain.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\Domain.pdb
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Domain\obj\Debug\net10.0\ref\Domain.dll
