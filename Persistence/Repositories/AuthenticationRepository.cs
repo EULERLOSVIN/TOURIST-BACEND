@@ -44,7 +44,7 @@ namespace Persistence.Repositories
                 return new LoginResponseDto
                 {
                     IsSuccess = false,
-                    Message = "Esta cuenta administrativa se encuentra inactiva."
+                    Message = "Esta cuenta se encuentra inactiva."
                 };
             }
 
@@ -67,6 +67,8 @@ namespace Persistence.Repositories
                 IsSuccess = true,
                 Message = "Autenticación exitosa.",
                 Token = token,
+                IdAccount = account.IdAccount,
+                IdRole = account.IdRole,
                 Name = account.Name,
                 Role = account.IdRoleNavigation.Name
             };
@@ -77,12 +79,12 @@ namespace Persistence.Repositories
             return Task.FromResult(true);
         }
 
-        // 🔐 Usamos el tipo exacto generado por Entity Framework en esta capa (Persistence.Account)
+        // Usamos el tipo exacto generado por Entity Framework en esta capa (Persistence.Account)
         private string GenerateJwtToken(Persistence.Account account)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
 
-            // 🛑 SEGURIDAD CRÍTICA: Se extrae la clave súper sensible desde las variables del entorno del servidor 
+            // SEGURIDAD CRÍTICA: Se extrae la clave súper sensible desde las variables del entorno del servidor 
             // o desde el appsettings.json cifrado. Nunca se expone directamente en texto plano en el código.
             var secretKey = _configuration["Jwt:Key"];
             if (string.IsNullOrEmpty(secretKey))

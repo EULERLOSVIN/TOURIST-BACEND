@@ -8,6 +8,7 @@ D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\API.pdb
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Azure.Core.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Azure.Identity.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\BCrypt-Net-Next.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Humanizer.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\MediatR.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\MediatR.Contracts.dll
@@ -35,10 +36,14 @@ D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.OpenApi.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.SqlServer.Server.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.VisualStudio.SolutionPersistence.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Mono.TextTemplating.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Newtonsoft.Json.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\System.ClientModel.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\System.CodeDom.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\System.Composition.AttributedModel.dll
@@ -147,7 +152,9 @@ D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.AssemblyInfoInputs.cache
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.AssemblyInfo.cs
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.csproj.CoreCompileInputs.cache
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.MvcApplicationPartsAssemblyInfo.cs
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.MvcApplicationPartsAssemblyInfo.cache
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.sourcelink.json
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\rjimswa.dswa.cache.json
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
@@ -164,9 +171,3 @@ D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.pdb
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.genruntimeconfig.cache
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\ref\API.dll
-D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll
-D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Microsoft.OpenApi.dll
-D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
-D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
-D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\obj\Debug\net10.0\API.MvcApplicationPartsAssemblyInfo.cs
-D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\API\bin\Debug\net10.0\BCrypt-Net-Next.dll

@@ -15,7 +15,7 @@ namespace Persistence.Repositories
             _context = context;
         }
 
-        // ---- 🔍 1. OBTENER RESEÑAS PAGINADAS CON FILTROS DE ESTADO Y BÚSQUEDA ----
+        // ---- 1. OBTENER RESEÑAS PAGINADAS CON FILTROS DE ESTADO Y BÚSQUEDA ----
         public async Task<PagedResultDto<CommentModerationDto>> GetPagedCommentsAsync(CommentFilterRequestDto filter)
         {
             var query = _context.Set<Persistence.Comment>()
@@ -23,7 +23,7 @@ namespace Persistence.Repositories
                 .Include(c => c.IdCommentStateNavigation)
                 .AsQueryable();
 
-            // 🎯 Filtro por Estado: 1 -> Pendiente, 2 -> Aprobado
+            // Filtro por Estado: 1 -> Pendiente, 2 -> Aprobado
             if (!string.IsNullOrWhiteSpace(filter.State))
             {
                 string stateLower = filter.State.Trim().ToLower();
@@ -38,16 +38,15 @@ namespace Persistence.Repositories
                 }
             }
 
-            // 🔍 Filtro por Término de Búsqueda (Nombre Turista, Texto o Nombre del Lugar)
+            // Filtro por Término de Búsqueda (Nombre Turista, Texto o Nombre del Lugar)
             if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
             {
                 string term = filter.SearchTerm.Trim().ToLower();
 
-#pragma warning disable CS0108
                 query = query.Where(c => (c.NameUser != null && c.NameUser.ToLower().Contains(term)) ||
                                          (c.IdPlaceNavigation != null && c.IdPlaceNavigation.Name.ToLower().Contains(term)) ||
                                          EF.Functions.Like(c.Comment1, $"%{term}%"));
-#pragma warning restore CS0108
+
             }
 
             int totalItems = await query.CountAsync();
@@ -83,7 +82,7 @@ namespace Persistence.Repositories
             };
         }
 
-        // ---- ✅ 2. APROBAR RESEÑA (CAMBIAR DE ESTADO 1 "PENDIENTE" A ESTADO 2 "APROBADO") ----
+        // ---- 2. APROBAR RESEÑA (CAMBIAR DE ESTADO 1 "PENDIENTE" A ESTADO 2 "APROBADO") ----
         public async Task<bool> ApproveCommentAsync(int idComment)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -98,21 +97,20 @@ namespace Persistence.Repositories
                 // Si ya está en estado 2 (Aprobado), no hacemos nada
                 if (oldComment.IdCommentState == 2) return true;
 
-                // 🚀 Instanciamos un nuevo registro para evitar la restricción de Primary Key Compuesta
+                // Instanciamos un nuevo registro para evitar la restricción de Primary Key Compuesta
                 var approvedComment = new Persistence.Comment
                 {
                     NameUser = oldComment.NameUser,
                     Qualification = oldComment.Qualification,
                     CreationDate = oldComment.CreationDate,
                     IdPlace = oldComment.IdPlace,
-                    IdCommentState = 2 // 👈 Cambiamos a Estado 2: Aprobado
+                    IdCommentState = 2 // Cambiamos a Estado 2: Aprobado
                 };
 
                 // Recuperamos dinámicamente el texto del comentario (Comment / Comment1)
-#pragma warning disable CS0108
                 var propertyOld = oldComment.GetType().GetProperty("Comment1") ?? oldComment.GetType().GetProperty("Comment");
                 var propertyNew = approvedComment.GetType().GetProperty("Comment1") ?? approvedComment.GetType().GetProperty("Comment");
-#pragma warning restore CS0108
+
 
                 if (propertyOld != null && propertyNew != null)
                 {
@@ -139,7 +137,7 @@ namespace Persistence.Repositories
             }
         }
 
-        // ---- 🗑️ 3. RECHAZAR RESEÑA (ELIMINACIÓN FÍSICA EN SQL SERVER) ----
+        // ---- 3. RECHAZAR RESEÑA (ELIMINACIÓN FÍSICA EN SQL SERVER) ----
         public async Task<bool> RejectCommentAsync(int idComment)
         {
             var comment = await _context.Set<Persistence.Comment>()

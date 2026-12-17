@@ -27,11 +27,15 @@ public partial class Place
 
     public virtual ICollection<ActivityAbailable> ActivityAbailables { get; set; } = new List<ActivityAbailable>();
 
+    public virtual ICollection<BusinessPlace> BusinessPlaces { get; set; } = new List<BusinessPlace>();
+
     public virtual ICollection<Comment> Comments { get; set; } = new List<Comment>();
 
     public virtual CategoryOfPlace IdCategoryOfPlaceNavigation { get; set; } = null!;
 
     public virtual ICollection<ImagePlace> ImagePlaces { get; set; } = new List<ImagePlace>();
+
+    public virtual ICollection<ItineraryItem> ItineraryItems { get; set; } = new List<ItineraryItem>();
 
     public virtual ICollection<Recommendation> Recommendations { get; set; } = new List<Recommendation>();
 }

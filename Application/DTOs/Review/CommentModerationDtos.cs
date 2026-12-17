@@ -1,6 +1,6 @@
 ﻿namespace Application.DTOs.Places
 {
-    // 🔍 1. DTO para capturar los filtros de búsqueda en el Panel de Moderación Admin
+    //  1. DTO para capturar los filtros de búsqueda en el Panel de Moderación Admin
     public class CommentFilterRequestDto
     {
         // Término enviado desde el buscador público o administrativo (Turista, Comentario o Lugar)
@@ -13,7 +13,7 @@
         public int PageSize { get; set; } = 10;
     }
 
-    // 📋 2. DTO para renderizar las tarjetas en la grilla de Moderación
+    // 2. DTO para renderizar las tarjetas en la grilla de Moderación
     public class CommentModerationDto
     {
         public int IdComment { get; set; }
@@ -31,7 +31,7 @@
         public string StateName { get; set; } = string.Empty;
     }
 
-    // 🔄 3. DTO opcional si deseas cambiar masivamente el estado
+    //  3. DTO opcional si deseas cambiar masivamente el estado
     public class UpdateCommentStateRequestDto
     {
         public int IdComment { get; set; }

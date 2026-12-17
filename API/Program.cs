@@ -17,7 +17,7 @@ builder.Services.AddCors(options =>
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
-});
+}); 
 
 // 1. Extraemos la ApiKey de ImgBB
 string imgBBApiKey = builder.Configuration["ImgBB:ApiKey"] ?? string.Empty;
@@ -47,6 +47,8 @@ builder.Services.AddScoped<IPlaceRepository, PlaceRepository>();
 builder.Services.AddScoped<IReviewRepository, ReviewRepository>();
 builder.Services.AddScoped<IConfigurationRepository, ConfigurationRepository>();
 builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
+builder.Services.AddScoped<IPublicityRepository, PublicityRepository>();
+builder.Services.AddScoped<IItineraryRepository, ItineraryRepository>();
 
 var app = builder.Build();
 

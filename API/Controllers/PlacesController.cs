@@ -45,7 +45,7 @@ namespace API.Controllers
             return BadRequest(result); // Retorna código HTTP 400 con el mensaje estructurado del error
         }
 
-        // 🔍 GET: api/places/list?searchTerm=cueva&idCategoryOfPlace=1&pageNumber=1&pageSize=10
+        // ESTO ES PARA LA PARTE ADMINISTRATIVA
         [HttpGet("list")]
         public async Task<IActionResult> GetPagedPlaces([FromQuery] PlaceFilterRequestDto filter)
         {
@@ -58,6 +58,21 @@ namespace API.Controllers
             }
 
             return BadRequest(result); // Estado HTTP 400 con el mensaje de excepción encapsulado
+        }
+
+
+        [HttpGet("tourist-list")] // PARA LA VISTA PUBLICA
+        public async Task<IActionResult> GetTouristPagedPlaces([FromQuery] TouristPlaceFilterRequestDto filter)
+        {
+            // Despachamos la Query al bus de MediatR para ejecutar el Handler público con comentarios
+            var result = await _mediator.Send(new GetTouristPagedPlacesQuery(filter));
+
+            if (result.IsSuccess)
+            {
+                return Ok(result); // Devuelve estandarizado tu Result<PagedResultDto<TouristPlaceDetailsDto>>
+            }
+
+            return BadRequest(result); // Estado HTTP 400 con la excepción o mensaje controlado del Handler
         }
 
         // 🔄 PUT: api/places/update
@@ -89,19 +104,6 @@ namespace API.Controllers
             return BadRequest(result); // Código HTTP 400 con el mensaje de error encapsulado
         }
 
-        [HttpGet("tourist-list")]
-        public async Task<IActionResult> GetTouristPagedPlaces([FromQuery] TouristPlaceFilterRequestDto filter)
-        {
-            // Despachamos la Query al bus de MediatR para ejecutar el Handler público con comentarios
-            var result = await _mediator.Send(new GetTouristPagedPlacesQuery(filter));
-
-            if (result.IsSuccess)
-            {
-                return Ok(result); // Devuelve estandarizado tu Result<PagedResultDto<TouristPlaceDetailsDto>>
-            }
-
-            return BadRequest(result); // Estado HTTP 400 con la excepción o mensaje controlado del Handler
-        }
 
         // 🚀 POST: api/places/add-comment
         [HttpPost("add-comment")]

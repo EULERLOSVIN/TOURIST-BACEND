@@ -1,0 +1,7 @@
+{
+  "API, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\METODOLOGIAS AGILES\\DESARROLLO\\BACKEND\\TouristAttractions\\API",
+  "Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\METODOLOGIAS AGILES\\DESARROLLO\\BACKEND\\TouristAttractions\\Application",
+  "Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\METODOLOGIAS AGILES\\DESARROLLO\\BACKEND\\TouristAttractions\\Domain",
+  "Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\METODOLOGIAS AGILES\\DESARROLLO\\BACKEND\\TouristAttractions\\Infrastructure",
+  "Persistence, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "D:\\METODOLOGIAS AGILES\\DESARROLLO\\BACKEND\\TouristAttractions\\Persistence"
+}

@@ -12,6 +12,7 @@ D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Deb
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\Persistence.AssemblyInfoInputs.cache
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\Persistence.AssemblyInfo.cs
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\Persistence.csproj.CoreCompileInputs.cache
+D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\Persistence.sourcelink.json
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\Persiste.61C28332.Up2Date
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\Persistence.dll
 D:\METODOLOGIAS AGILES\DESARROLLO\BACKEND\TouristAttractions\Persistence\obj\Debug\net10.0\refint\Persistence.dll

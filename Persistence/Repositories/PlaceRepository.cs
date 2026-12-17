@@ -9,15 +9,15 @@ namespace Persistence.Repositories
     public class PlaceRepository : IPlaceRepository
     {
         private readonly ApplicationDbContext _context;
-        private readonly IStorageService _storageService; // 👈 1. Inyectamos la interfaz del servicio externo
+        private readonly IStorageService _storageService; // 1. Inyectamos la interfaz del servicio externo
 
         public PlaceRepository(ApplicationDbContext context, IStorageService storageService)
         {
             _context = context;
-            _storageService = storageService; // 👈 2. Asignamos el servicio
+            _storageService = storageService; // 2. Asignamos el servicio
         }
 
-        // ---- 🏷️ 1. METADATOS: CARGAR CATEGORÍAS DESDE CATEGORYOFPLACE ----
+        // ----  1. METADATOS: CARGAR CATEGORÍAS DESDE CATEGORYOFPLACE ----
         public async Task<List<CategoryLookupDto>> GetPlacesCategoriesAsync(CancellationToken cancellationToken)
         {
             return await _context.Set<Persistence.CategoryOfPlace>()
@@ -52,7 +52,7 @@ namespace Persistence.Repositories
                 await _context.Set<Persistence.Place>().AddAsync(newPlace);
                 await _context.SaveChangesAsync();
 
-                // 🚀 B. CORREGIDO: Subir imágenes Base64 a ImgBB e insertar URLs en 'ImagePlace'
+                //  B. CORREGIDO: Subir imágenes Base64 a ImgBB e insertar URLs en 'ImagePlace'
                 if (request.Gallery != null && request.Gallery.Any())
                 {
                     bool primero = true;
@@ -113,7 +113,7 @@ namespace Persistence.Repositories
             }
         }
 
-        // ---- 🔍 3. LISTAR LUGARES TURÍSTICOS CON FILTROS Y PAGINACIÓN ----
+        // ----  3. LISTAR LUGARES TURÍSTICOS CON FILTROS Y PAGINACIÓN ----
         public async Task<PagedResultDto<PlaceDetailsDto>> GetPagedPlacesAsync(PlaceFilterRequestDto filter)
         {
             var query = _context.Set<Persistence.Place>()
@@ -174,7 +174,81 @@ namespace Persistence.Repositories
             };
         }
 
-        // ---- 🔄 4. MODIFICAR LUGAR TURÍSTICO CON SUS ENTIDADES HIJAS ----
+
+        // ---- 🗺️ 6. ENDPOINT PÚBLICO: LISTAR ATRACTIVOS CON COMENTARIOS REALES PARA EL TURISTA ----
+        public async Task<PagedResultDto<TouristPlaceDetailsDto>> GetTouristPagedPlacesAsync(TouristPlaceFilterRequestDto filter)
+        {
+            var query = _context.Set<Persistence.Place>()
+                .Include(p => p.ImagePlaces)
+                .Include(p => p.Recommendations)
+                .Include(p => p.ActivityAbailables)
+                .Include(p => p.Comments) // 👈 Cambiado al nombre real de tu tabla relacional
+                .Where(p => p.DestinationState == "Abierto al Público")
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
+            {
+                string term = filter.SearchTerm.Trim().ToLower();
+                query = query.Where(p => p.Name.ToLower().Contains(term) ||
+                                         p.Ubication.ToLower().Contains(term));
+            }
+
+            if (filter.IdCategoryOfPlace.HasValue && filter.IdCategoryOfPlace.Value > 0)
+            {
+                query = query.Where(p => p.IdCategoryOfPlace == filter.IdCategoryOfPlace.Value);
+            }
+
+            int totalItems = await query.CountAsync();
+
+            var items = await query
+                .OrderBy(p => p.Name)
+                .Skip((filter.PageNumber - 1) * filter.PageSize)
+                .Take(filter.PageSize)
+                .Select(p => new TouristPlaceDetailsDto
+                {
+                    IdPlace = p.IdPlace,
+                    Name = p.Name,
+                    Description = p.Description,
+                    Ubication = p.Ubication,
+                    LinkGoogleMaps = p.LinkGoogleMaps,
+                    BusinessHours = p.BusinessHours,
+                    CostAdult = p.CostAdult,
+                    CostChild = p.CostChild,
+                    DestinationState = p.DestinationState,
+                    IdCategoryOfPlace = p.IdCategoryOfPlace,
+
+                    CategoryName = _context.Set<Persistence.CategoryOfPlace>()
+                        .Where(c => c.IdCategoryOfPlace == p.IdCategoryOfPlace)
+                        .Select(c => c.Name)
+                        .FirstOrDefault() ?? "General",
+
+                    GalleryUrls = p.ImagePlaces.Select(img => img.UrlImage).ToList(),
+                    Recommendations = p.Recommendations.Select(r => r.Text).ToList(),
+                    Activities = p.ActivityAbailables.Select(a => a.Name).ToList(),
+
+                    // 🚀 MAPEO CORREGIDO: Usando los nombres de tu diagrama de base de datos
+                    Comments = p.Comments.Select(c => new TouristCommentDto
+                    {
+                        IdComment = c.IdComment,
+                        NameUser = c.NameUser,
+                        Qualification = c.Qualification,
+                        CommentText = c.Comment1
+                    }).ToList()
+                })
+                .ToListAsync();
+
+            int totalPages = (int)Math.Ceiling((double)totalItems / filter.PageSize);
+
+            return new PagedResultDto<TouristPlaceDetailsDto>
+            {
+                Items = items,
+                TotalItems = totalItems,
+                PageNumber = filter.PageNumber,
+                TotalPages = totalPages
+            };
+        }
+
+        // ----  4. MODIFICAR LUGAR TURÍSTICO CON SUS ENTIDADES HIJAS ----
         public async Task<bool> UpdatePlaceAsync(UpdatePlaceRequestDto request)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -271,7 +345,7 @@ namespace Persistence.Repositories
             }
         }
 
-        // ---- 🗑️ 5. ELIMINAR LUGAR TURÍSTICO CON SUS ENTIDADES HIJAS ----
+        // ---- 5. ELIMINAR LUGAR TURÍSTICO CON SUS ENTIDADES HIJAS ----
         public async Task<bool> DeletePlaceAsync(int idPlace)
         {
             using var transaction = await _context.Database.BeginTransactionAsync();
@@ -307,78 +381,6 @@ namespace Persistence.Repositories
             }
         }
 
-        // ---- 🗺️ 6. ENDPOINT PÚBLICO: LISTAR ATRACTIVOS CON COMENTARIOS REALES PARA EL TURISTA ----
-        public async Task<PagedResultDto<TouristPlaceDetailsDto>> GetTouristPagedPlacesAsync(TouristPlaceFilterRequestDto filter)
-        {
-            var query = _context.Set<Persistence.Place>()
-                .Include(p => p.ImagePlaces)
-                .Include(p => p.Recommendations)
-                .Include(p => p.ActivityAbailables)
-                .Include(p => p.Comments) // 👈 Cambiado al nombre real de tu tabla relacional
-                .Where(p => p.DestinationState == "Abierto al Público")
-                .AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
-            {
-                string term = filter.SearchTerm.Trim().ToLower();
-                query = query.Where(p => p.Name.ToLower().Contains(term) ||
-                                         p.Ubication.ToLower().Contains(term));
-            }
-
-            if (filter.IdCategoryOfPlace.HasValue && filter.IdCategoryOfPlace.Value > 0)
-            {
-                query = query.Where(p => p.IdCategoryOfPlace == filter.IdCategoryOfPlace.Value);
-            }
-
-            int totalItems = await query.CountAsync();
-
-            var items = await query
-                .OrderBy(p => p.Name)
-                .Skip((filter.PageNumber - 1) * filter.PageSize)
-                .Take(filter.PageSize)
-                .Select(p => new TouristPlaceDetailsDto
-                {
-                    IdPlace = p.IdPlace,
-                    Name = p.Name,
-                    Description = p.Description,
-                    Ubication = p.Ubication,
-                    LinkGoogleMaps = p.LinkGoogleMaps,
-                    BusinessHours = p.BusinessHours,
-                    CostAdult = p.CostAdult,
-                    CostChild = p.CostChild,
-                    DestinationState = p.DestinationState,
-                    IdCategoryOfPlace = p.IdCategoryOfPlace,
-
-                    CategoryName = _context.Set<Persistence.CategoryOfPlace>()
-                        .Where(c => c.IdCategoryOfPlace == p.IdCategoryOfPlace)
-                        .Select(c => c.Name)
-                        .FirstOrDefault() ?? "General",
-
-                    GalleryUrls = p.ImagePlaces.Select(img => img.UrlImage).ToList(),
-                    Recommendations = p.Recommendations.Select(r => r.Text).ToList(),
-                    Activities = p.ActivityAbailables.Select(a => a.Name).ToList(),
-
-                    // 🚀 MAPEO CORREGIDO: Usando los nombres de tu diagrama de base de datos
-                    Comments = p.Comments.Select(c => new TouristCommentDto
-                    {
-                        IdComment = c.IdComment,
-                        NameUser = c.NameUser,
-                        Qualification = c.Qualification,
-                        CommentText = c.Comment1
-                    }).ToList()
-                })
-                .ToListAsync();
-
-            int totalPages = (int)Math.Ceiling((double)totalItems / filter.PageSize);
-
-            return new PagedResultDto<TouristPlaceDetailsDto>
-            {
-                Items = items,
-                TotalItems = totalItems,
-                PageNumber = filter.PageNumber,
-                TotalPages = totalPages
-            };
-        }
 
         // ---- ➕ 7. AGREGAR COMENTARIO/OPINIÓN DESDE LA APP PÚBLICA (CORREGIDO) ----
         public async Task<bool> AddPlaceCommentAsync(AddCommentRequestDto request)

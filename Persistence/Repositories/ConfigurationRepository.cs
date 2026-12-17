@@ -16,7 +16,7 @@ namespace Persistence.Repositories
             _storageService = storageService;
         }
 
-        // ---- 🔍 1. OBTENER CONFIGURACIÓN ACTUAL DEL SISTEMA ----
+        // ---- 1. OBTENER CONFIGURACIÓN ACTUAL DEL SISTEMA ----
         public async Task<SystemConfigDto> GetSystemConfigAsync()
         {
             var config = await _context.Set<Persistence.SystemConfig>().FirstOrDefaultAsync();
@@ -44,14 +44,14 @@ namespace Persistence.Repositories
             };
         }
 
-        // ---- 🖼️ 2. GUARDAR / ACTUALIZAR TARJETA 1 (PORTADA PRINCIPAL) ----
+        // ---- 2. GUARDAR / ACTUALIZAR TARJETA 1 (PORTADA PRINCIPAL) ----
         public async Task<bool> SaveHeroConfigAsync(SaveHeroConfigDto request)
         {
             var config = await _context.Set<Persistence.SystemConfig>().FirstOrDefaultAsync();
 
             string imageUrl = config?.UrlImageMain ?? string.Empty;
 
-            // 🚀 Manejo de la Imagen de Portada con ImgBB
+            // Manejo de la Imagen de Portada con ImgBB
             if (!string.IsNullOrWhiteSpace(request.ImageMainBase64OrUrl))
             {
                 if (!request.ImageMainBase64OrUrl.StartsWith("http"))
@@ -80,7 +80,7 @@ namespace Persistence.Repositories
             }
             else
             {
-                // 🔄 UPDATE del registro único existente
+                // UPDATE del registro único existente
                 config.TitleMain = request.TitleMain;
                 config.Subtitle = request.Subtitle;
                 config.UrlImageMain = imageUrl;
@@ -98,7 +98,7 @@ namespace Persistence.Repositories
 
             string imageUrl = config?.UrlLoginImage ?? string.Empty;
 
-            // 🚀 Manejo de la Imagen de Login con ImgBB
+            // Manejo de la Imagen de Login con ImgBB
             if (!string.IsNullOrWhiteSpace(request.ImageLoginBase64OrUrl))
             {
                 if (!request.ImageLoginBase64OrUrl.StartsWith("http"))
@@ -127,7 +127,7 @@ namespace Persistence.Repositories
             }
             else
             {
-                // 🔄 UPDATE del registro único existente
+                // UPDATE del registro único existente
                 config.UrlLoginImage = imageUrl;
                 _context.Set<Persistence.SystemConfig>().Update(config);
             }

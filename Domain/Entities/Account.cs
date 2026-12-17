@@ -24,4 +24,6 @@ public partial class Account
     public virtual AccountState IdAccountStateNavigation { get; set; } = null!;
 
     public virtual Role IdRoleNavigation { get; set; } = null!;
+
+    public virtual ICollection<Itinerary> Itineraries { get; set; } = new List<Itinerary>();
 }
