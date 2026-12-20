@@ -211,6 +211,7 @@ namespace Persistence.Repositories
             var query = _context.Accounts
                 .Include(a => a.IdRoleNavigation)
                 .Include(a => a.IdAccountStateNavigation)
+                .Where(a => a.IdRoleNavigation.Name.ToLower() != "turista") // Excluye el rol Turista
                 .AsQueryable();
 
             // 2. Filtro de Texto Libre (Buscador: Nombre, Correo o DNI)

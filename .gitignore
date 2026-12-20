@@ -1,5 +1,31 @@
+# SonarQube y cobertura
+.sonarqube/
+**/TestResults/
+**/coverage*.xml
+**/*.opencover.xml
+**/*.cobertura.xml
 
+# Visual Studio / Rider / VS Code
 .vs/
-bin/
-obj/
 *.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.cache
+*.rsuser
+*.scmp
+*.ide/
+
+# Build outputs (.NET / C#) en raíz y subproyectos
+**/[Bb]in/
+**/[Oo]bj/
+**/[Oo]ut/
+**/[Ll]ogs/
+publish/
+
+# Perfiles de publicación locales (opcional: quita esta línea si quieres conservar FolderProfile.pubxml)
+API/Properties/PublishProfiles/
+
+# Archivos de entorno / secretos locales
+appsettings.*.local.json
+*.secret

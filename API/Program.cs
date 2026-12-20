@@ -9,15 +9,25 @@ var builder = WebApplication.CreateBuilder(args);
 // ========================================================================
 // 🚨 CONFIGURACIÓN DE CORS (Agregar este bloque)
 // ========================================================================
+//builder.Services.AddCors(options =>
+//{
+//    options.AddPolicy("AllowOrigin", policy =>
+//    {
+//        policy.WithOrigins("http://localhost:4200") // El puerto por defecto donde corre tu Angular
+//              .AllowAnyHeader()
+//              .AllowAnyMethod();
+//    });
+//});
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowOrigin", policy =>
     {
-        policy.WithOrigins("http://localhost:4200") // El puerto por defecto donde corre tu Angular
+        policy.AllowAnyOrigin()
               .AllowAnyHeader()
               .AllowAnyMethod();
     });
-}); 
+});
 
 // 1. Extraemos la ApiKey de ImgBB
 string imgBBApiKey = builder.Configuration["ImgBB:ApiKey"] ?? string.Empty;
